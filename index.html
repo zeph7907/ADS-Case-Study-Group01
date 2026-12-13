@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart City Traffic Monitor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{font-family:Arial;margin:30px;background:#f4f6f8;color:#222}
+    main{max-width:750px;margin:auto;background:white;padding:22px;border-radius:10px}
+    input,select,button{padding:9px;margin:5px}
+    button{background:#245fc5;color:white;border:0;border-radius:5px}
+    table{width:100%;border-collapse:collapse;margin-top:15px}
+    th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+    .box{background:#eef3fb;padding:12px;margin-top:12px}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Smart City Traffic Monitor</h1>
+  <p>Simple traffic incident tracking for Learning Group 01.</p>
+  <h3>Total events: <span id="total">0</span></h3>
+  <h3>Junctions</h3>
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Events</th><th>Average load</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p><b>Junction ranking:</b> <span id="ranking"></span></p>
+  <hr>
+  <h3>Add traffic event</h3>
+  <select id="junction"></select>
+  <input id="load" type="number" min="0" max="100" placeholder="Traffic load">
+  <button id="add">Add event</button>
+  <hr>
+  <h3>Analyse traffic</h3>
+  <select id="targetJunction"></select>
+  <input id="target" type="number" placeholder="Target total">
+  <button id="analyse">Analyse</button>
+  <div class="box">
+    <p id="peak">Highest 3-event window: -</p>
+    <p id="kadane">Maximum continuous traffic total: -</p>
+    <p id="match">Target interval: -</p>
+  </div>
+</main>
+<script src="algorithms.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
